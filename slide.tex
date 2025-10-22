@@ -1,0 +1,139 @@
+\documentclass{beamer}
+\usepackage{ctex,hyperref}
+\usepackage[T1]{fontenc}
+
+% other packages
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+
+% packages and settings for bibtex
+\usepackage[backend=bibtex,sorting=none]{biblatex}
+\addbibresource{ref.bib}
+\setbeamerfont{footnote}{size=\tiny}   % footnote for bibtex
+\setbeamertemplate{bibliography item}[text]   % reference list for bibtex
+\defbibheading{reference}{\section*{参考文献}}   % heading for bibtex
+
+\author[\href{http://www.signbrain.cn/}{www.SignBrain.cn}]{蒋康 jiangkang2025@ia.ac.cn}
+\title{状态空间模型}
+\subtitle{}
+\institute{中国科学院自动化研究所脑网络组研究中心}
+%\date{2022年5月24日}
+\date{\today}
+\usepackage{ucas}
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{halfgray}{gray}{0.55}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+
+\begin{document}
+
+\kaishu
+
+% \begin{frame}
+%     \titlepage
+%     \begin{figure}[htpb]
+%         \begin{center}
+%             \includegraphics[width=0.2\linewidth]{fig/UCAS_logo.eps}
+%         \end{center}
+%     \end{figure}
+% \end{frame}
+
+\begin{frame}
+    \titlepage
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=0.15\linewidth]{fig/UCAS_logo.eps}\quad\quad\quad\quad
+            \includegraphics[width=0.15\linewidth]{fig/CASIA_logo.png}
+        \end{center}
+    \end{figure}
+\end{frame}   
+% \begin{frame}
+%     \tableofcontents[sectionstyle=show,subsectionstyle=show/shaded/hide,subsubsectionstyle=show/shaded/hide]
+% \end{frame}
+
+
+\section{RNN}
+
+\begin{frame}{RNN结构}
+    \begin{figure}[htpb]
+        \centering
+        \includegraphics[width=0.8\textwidth]{fig/rnn.png}
+        \caption{RNN}
+        \label{fig:rnn-structure}
+    \end{figure}
+    $$ O_t=g\left(V \cdot S_t\right) $$
+    $$ S_t=f\left(U \cdot X_t+W \cdot S_{t-1}\right) $$
+    $g$和$f$为激活函数。
+\end{frame}
+
+% \begin{frame}{RNN的缺点}
+%     \begin{itemize}
+%         \item 难以捕捉长期依赖关系
+%         \item 训练困难，梯度消失或爆炸
+%         \item 计算效率低，难以并行化
+%     \end{itemize}
+% \end{frame}
+
+\section{Transformer/Attention}
+
+\begin{frame}
+    \begin{figure}[htpb]
+        \centering
+        \includegraphics[width=0.8\textwidth]{fig/attention.jpg}
+        \caption{Attention}
+        \label{fig:attention-structure}
+    \end{figure}
+    $$\mathrm{Attention}(Q,K,V)=\mathrm{softmax}(\frac{QK^T}{\sqrt{d_k}})V$$
+\end{frame}
+\begin{frame}
+    $$\mathrm{Attention}(Q,K,V)=\mathrm{softmax}(\frac{QK^T}{\sqrt{d_k}})V$$
+    设$Q,K\in\mathbb{R}^{n\times d_k},V\in\mathbb{R}^{n\times d_v}$ \\    
+    $O(QK^T) = n\cdot d_k \cdot n$ \\
+    $O(K^TV) = d_k\cdot n\cdot d^k$ \\
+    由于softmax的存在，只能先计算$QK^T$，所以Transformer的时间复杂度为$O(n^2)$。\\
+    目前针对Attention的优化有一部分就是尝试消去softmax。
+\end{frame}
+
+\section{Mamba}
+
+\begin{frame}{状态空间模型}
+    一言以蔽之？线性RNN模型 \\
+    控制论的一般定义：  
+    $$\mathbf{h^{\prime}(t)}=\mathbf{Ah}(t)+\mathbf{Bx}(t)$$
+    $$\mathbf{y}(t)=\mathbf{Ch}(t)+\mathbf{Dx}(t)$$
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.6\textwidth]{fig/ssm.png}
+        \caption{状态空间模型}
+        \label{fig:ssm-structure}
+    \end{figure}
+    在deep learning的视角中，$\mathbf{Dx}(t)$被视为skip connection，被忽略。
+\end{frame}
+
+\begin{frame}{\href{https://papers.cool/arxiv/2008.07669}{HiPPO: Recurrent Memory with Optimal Polynomial Projections}}
+    
+\end{frame}
+
+\begin{frame}
+    \begin{center}
+        {\Huge\calligra Thanks!}
+    \end{center}
+\end{frame}
+
+\end{document}
